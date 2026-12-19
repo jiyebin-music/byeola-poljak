@@ -1,0 +1,89 @@
+[hidden]{display:none!important}
+.skyPage{width:100%;min-height:100vh;min-height:100dvh;background:#75d0fc url(meadow.png) center bottom/cover;position:relative;padding:clamp(16px,3.2vh,38px) 5vw 5vh;display:grid;place-items:center}
+#foyer{background-size:100% 100%}
+#lobbyContent{width:100%;padding:70px 0 54px}
+.academyBar{position:absolute;top:max(18px,env(safe-area-inset-top),3.4dvh);left:4vw;right:4vw;z-index:3;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.academyBar button,.place,.academyBar>.schoolTag,.toLobby{font-size:clamp(17px,1.5vw,23px);border-radius:2em;background:#fff;box-shadow:0 4px #39699542;display:flex;gap:.4em;align-items:center;padding:.57em .94em}
+.academyBar svg{width:1.18em;height:1.18em;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.schoolTag{max-width:50vw;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.homeIntro{text-align:center;margin-bottom:clamp(18px,4vh,52px)}
+.brand{color:#214f89;letter-spacing:.12em;font-size:clamp(17px,2.5vh,30px);margin-bottom:.37em}
+.homeIntro h2,.dashArt h2{font-size:clamp(36px,min(5.8vw,8.1dvh),86px);color:white;letter-spacing:-.035em;-webkit-text-stroke:.17em #2e538d;paint-order:stroke fill;filter:drop-shadow(0 .08em 0 #1d4576) drop-shadow(0 .08em 1px #2371b635);margin:0}
+.gameGrid{display:flex;justify-content:center;gap:min(3vw,36px)}
+.door{width:min(39vw,48vh,445px);display:flex;flex-direction:column;background:#fffef9;border:6px solid white;box-shadow:0 7px #bfd7ec,0 17px 26px #25689935;border-radius:32px;overflow:hidden;transition:transform .2s}
+@media(hover:hover){.door:hover{transform:translateY(-8px) rotate(-1deg)}}
+.door:active{transform:scale(.97)}
+.poster{display:block;width:100%;aspect-ratio:1.59;position:relative;isolation:isolate;overflow:hidden;border-radius:25px}
+.pianoPoster{background:linear-gradient(145deg,#7267ee,#88cfff);background-image:radial-gradient(circle at 28% 22%,#fff 1px,transparent 3px),radial-gradient(circle at 72% 68%,#fff 1px,transparent 2px),linear-gradient(145deg,#6867dd,#9ae3ff);background-size:85px 60px,51px 68px,cover}
+.miniStar,.miniCloud{position:absolute;left:50%}
+.miniStar{width:35%;top:8%;margin-left:-17.5%;animation:bob 2s infinite}
+.miniCloud{width:48%;bottom:4%;margin-left:-24%;filter:drop-shadow(0 7px 0 #4075b93b)}
+.pianoPoster b{position:absolute;left:15%;top:24%;color:#ffed69;font-size:min(5vw,6vh);transform:rotate(-20deg);text-shadow:0 3px #8a61b1}
+.pianoPoster b+b{left:74%;top:37%;transform:rotate(17deg);color:#fff}
+.poster canvas,.dashArt canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.doorText{display:flex;flex-direction:column;align-items:center;padding:1.16em 0 1em;font-size:clamp(17px,min(2vw,2.5vh),21px);color:#506381;gap:.32em}
+.doorText strong{font-size:1.8em;color:#6049bc;font-weight:400}
+#runDoor strong{color:#c5493b}
+.doorText em{display:block;color:#7052c4;background:#ece6ff;margin-top:.45em;border-radius:20px;padding:.35em .94em;font-size:.84em;font-style:normal}
+#runDoor em{background:#ffebd9;color:#a94927}
+.box,.wideDialog{border:5px solid #fff;border-radius:30px;box-shadow:0 7px #c5dced,0 12px 25px #264e7f40;background:#fffdf7;padding:25px;text-align:center}
+#welcome{width:min(420px,92vw)}#welcome p,.wideDialog p{line-height:1.45;word-break:keep-all}
+.wideDialog{width:min(510px,94vw);max-height:88dvh;overscroll-behavior:contain}
+.wideDialog h2{font-size:26px}.wideDialog h3{margin:16px 0 7px;font-size:21px;font-weight:400}
+.exit{font:600 25px sans-serif;border-radius:50%;background:#e7edfa;width:36px;height:36px;flex:none}
+.primary,.soft,.hot,.plainBtn{border-radius:14px;padding:.68em .92em;font-size:17px;text-decoration:none}
+.primary{display:block;width:100%;color:white;background:linear-gradient(#9174fc,#7455db);box-shadow:0 4px #5b41b7;margin:13px auto 7px;font-size:20px}
+.soft{background:#eae4ff;color:#6045b7}.hot{background:#ffe5d9;color:#b04631}.plainBtn{background:#ebf3fb;color:#2c5484}
+.wideDialog input,#dashName,.wideDialog select{font:400 17px Jua,sans-serif;min-width:0;color:#293e67;border:2px solid #d5e0ef;padding:.68em .75em;background:white;border-radius:13px;width:100%;user-select:text;-webkit-user-select:text}
+.wideDialog select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 7l5 5 5-5' fill='none' stroke='%23344665' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 13px center/18px}
+.wideDialog label{display:block;text-align:left;font-size:16px;margin-top:10px}
+.wideDialog label>*{margin-top:5px}
+.split{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.split input{flex:1}
+#admin{text-align:left}#admin p,#adminStatus,.caption,#runBody p{font-size:16px;color:#536786;margin:9px 0}
+#adminStatus{color:#b54132}
+.adminBlock{border-top:2px solid #e5e9f2;margin:14px 0 0;padding:12px 0 1px}
+.adminBlock b{word-break:break-all}
+#admin .split button{font-size:15px;white-space:nowrap}
+#schoolModal #admin .adminBtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#admin a{font-size:16px;color:#5a50a9}
+main .toLobby{pointer-events:auto;display:none}
+main.choosing .toLobby{display:flex;position:absolute;top:calc(100% + 12px);left:0}
+.pianoSchool{display:none}
+main.choosing .pianoSchool{display:block;font-size:clamp(16px,1.6vw,24px);position:absolute;left:50%;transform:translateX(-50%);color:#234378;background:#fff9;padding:.4em .9em;border-radius:24px;max-width:35vw}
+#steps{gap:2px}#steps i{width:min(.79vw,12px);height:.65em;border-radius:5px}
+@media(max-width:920px){#steps{display:none}}
+@media(max-width:720px),(max-aspect-ratio:4/5){
+ #foyer{background-size:auto 100%;background-position:25% bottom}
+ #lobbyContent{padding:73px 0 30px}
+ .gameGrid{flex-direction:column;align-items:center;gap:clamp(18px,3.6vh,30px)}
+ .door{display:grid;grid-template-columns:42% 58%;width:min(92vw,525px);border-radius:25px}
+ .poster{height:clamp(138px,21vh,210px);aspect-ratio:auto;border-radius:20px}
+ .miniStar{width:64%;margin-left:-32%;top:14%}
+ .miniCloud{width:86%;margin-left:-43%;bottom:9%}
+ .pianoPoster b{left:9%;top:12%}.pianoPoster b+b{left:78%;top:48%}
+ .doorText{font-size:clamp(14px,3.8vw,20px);word-break:keep-all;padding:.7em .5em}
+ .doorText span{max-width:9em;line-height:1.38}
+ .doorText strong{font-size:1.55em}
+ .doorText em{font-size:.94em}
+ .academyBar button,.place,.academyBar>.schoolTag{font-size:16px;padding:.5em .82em}
+ .academyBar>.schoolTag{max-width:33vw;display:block}
+ .homeIntro{margin-bottom:4vh}
+ .homeIntro h2{font-size:min(10vw,55px)}
+ main.choosing .pianoSchool{top:calc(100% + 8px);left:55px;max-width:47vw;transform:none;font-size:14px;padding:5px 9px}
+ main.choosing .toLobby{top:calc(100% + 8px);font-size:14px;padding:5px 11px}
+ .wideDialog{padding:14px 15px}
+}
+#admin a.primary{display:block;text-align:center;background:#eef2fa;box-shadow:none}
+.academyBar button{flex-shrink:0}
+.doorText span{text-wrap:balance}
+@media(max-width:355px){.academyBar{gap:5px}.academyBar button,.place,.academyBar>.schoolTag{font-size:15px;padding:.52em .67em}}
+@media(max-height:540px) and (orientation:landscape){.door{width:min(41vw,330px)}.poster{height:21vh}.doorText{font-size:15px}.miniStar{width:24%;margin-left:-12%}.miniCloud{width:30%;margin-left:-15%}}
+#welcome a.plainBtn{display:inline-block;margin-top:12px}#welcome{max-width:96vw}
+#admin .deviceInfo{margin-top:1em;padding-top:1em;border-top:2px solid #dfe7f4}
+#admin .pairBox{display:flex;align-items:center;gap:15px;text-align:left}
+#admin .pairBox img{width:108px;max-width:38%;height:auto;aspect-ratio:1}
+#admin .pairBox a{display:inline-block;margin:6px 0 0;color:#6546ae}
+#admin .split b{word-break:break-all}
+#admin .split button{flex-shrink:0}
+.academyBar a.plainBtn{background:white;display:inline-flex;align-items:center;gap:6px;box-shadow:0 4px #39699542;border-radius:30px}

@@ -1,0 +1,152 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>리틀 뮤직 마스터</title>
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#67c8ff">
+<link rel="icon" href="star.svg">
+<link rel="stylesheet" href="style.css?v=6"><link rel="stylesheet" href="rank.css?v=6"><link rel="stylesheet" href="academy.css?v=6"><link rel="stylesheet" href="dash.css?v=6">
+<link rel="stylesheet" href="sales.css?v=6">
+</head><body data-lmm="app">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="trophy" viewBox="0 0 32 32">
+<path d="M9 7H3Q2 18 12 18M23 7H29Q30 18 20 18M16 19V26M10 28H22" stroke="#bd731b" stroke-width="3" fill="none"/>
+<path d="M7 4H25L24 12Q23 21 16 21Q9 21 8 12Z" fill="#ffd044" stroke="#db881e" stroke-width="2"/>
+<path d="M16 6.8l1.6 3.3 3.7.5-2.7 2.6.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.7-2.6 3.7-.5Z" fill="#fffbd0" stroke="none"/>
+</symbol>
+<symbol id="helpIcon" viewBox="0 0 24 24"><path d="M7 8a5 5 0 1 1 8 3.8c-2 1.3-3 1-3 3.2M12 20v.1" stroke-width="3.3"/></symbol>
+<symbol id="soundIcon" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor"/><path d="M16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+<symbol id="muteIcon" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor"/><path d="m17 10 5 5m0-5-5 5"/></symbol>
+<symbol id="resetIcon" viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 1 7M4 4v6h6" stroke-width="2.9"/></symbol>
+<symbol id="micIcon" viewBox="0 0 24 24"><rect x="8.5" y="2" width="7" height="13" rx="3.5" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-3 0h6"/></symbol>
+<symbol id="noteIcon" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M9 7Q9 5 12 4.5L26 2Q29 1.5 29 4V22C29 29 16 31 16 24C16 20 21 18 25 18V10L13 12V25C13 32 0 34 0 27C0 23 5 21 9 21Z"/></symbol>
+<symbol id="spark" viewBox="0 0 32 40"><path d="M16 0Q18 17 32 20 Q18 23 16 40 Q14 23 0 20Q14 17 16 0" fill="currentColor"/></symbol>
+</svg>
+
+<div id="foyer" class="skyPage">
+ <div id="welcome" class="box"><img src="star.svg" width="83" alt=""><h2>리틀 뮤직 마스터</h2><p>학원을 확인하고 있어요.</p></div>
+ <section id="lobbyContent" hidden>
+  <div class="academyBar"><span class="place"><svg viewBox="0 0 24 24"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg><span class="schoolTag"></span></span><button id="teacherOpen"><svg viewBox="0 0 24 24"><path d="M2 9L12 4L22 9L12 14ZM6 11V17Q12 22 18 17V11M22 9V16"/></svg>선생님</button></div>
+  <div class="homeIntro"><div class="brand">리틀 뮤직 마스터</div><h2>오늘은 뭘 해 볼까?</h2></div>
+  <div id="planBar" hidden></div>
+  <div class="gameGrid">
+   <button id="jumpDoor" class="door"><span class="poster pianoPoster"><img class="miniCloud" src="cloud.svg" alt=""><img class="miniStar" src="star.svg" alt=""><b>♪</b><b>♫</b></span><span class="doorText"><strong>별아, 폴짝!</strong><span>악보를 보고 연주해요</span><em>피아노 연주 · 20문제</em></span></button>
+   <button id="runDoor" class="door"><span class="poster racePoster"><canvas id="cover"></canvas></span><span class="doorText"><strong>별아, 달려!</strong><span>세 갈래 길에서 정답을 찾아요</span><em>음악 이론 · 20문제</em></span></button>
+  </div>
+ </section>
+</div>
+<dialog id="schoolModal" class="wideDialog">
+ <div class="boardTop"><h2 id="manageTitle">선생님 공간</h2><button id="schoolClose" class="exit" aria-label="닫기">×</button></div>
+ <div id="admin"></div><p id="adminStatus" role="status"></p>
+</dialog>
+<section id="dashMenu" hidden class="skyPage">
+ <div class="academyBar"><button class="toLobby">게임 선택</button><span class="schoolTag"></span><button id="dashRank"><svg><use href="#trophy"/></svg>랭킹</button></div>
+ <div class="dashSetup">
+  <div class="dashArt"><canvas id="cover2"></canvas><h2>별아, 달려!</h2></div>
+  <div class="box settings">
+   <div class="split"><input id="dashName" aria-label="도전자 별명" placeholder="나만의 별명" maxlength="12" autocomplete="off"><button class="soft" id="dashPick">이름 찾기</button></div>
+   <div class="caption"><span>단계 선택</span><span>20문제 · 하트 3개</span></div>
+   <div id="dashLevels"></div>
+   <div class="caption"><span>달리기 속도</span><button id="dashGuide">달리는 법</button></div>
+   <div id="speedButtons"></div><button id="startRace" class="primary">출발!</button>
+  </div>
+ </div>
+</section>
+<section id="race" hidden>
+ <canvas id="stadium"></canvas>
+ <div id="hud">
+  <div class="raceBar"><button id="racePause" aria-label="일시 정지">Ⅱ</button><span id="hearts"></span><span id="raceWho"></span><button id="raceSound" aria-label="소리"><svg><use href="#soundIcon"/></svg></button></div>
+  <div id="runStats"></div>
+ </div>
+ <div id="lanes"></div><div id="verdict" role="status"></div>
+ <div id="question" aria-live="polite"></div>
+</section>
+<dialog id="runDialog" class="wideDialog"><div class="boardTop"><h2 id="runTitle"></h2><button id="runClose" aria-label="닫기" class="exit">×</button></div><div id="runBody"></div></dialog>
+
+<main class="choosing" id="pianoGame" hidden>
+<section id="scene" aria-label="별이 오르는 하늘">
+<div id="land"></div><div id="dusk"></div><div id="sky"></div>
+<div id="track" aria-hidden="true">
+<div id="climb">
+<svg id="line" width="100%" height="100%"></svg>
+<div id="shadow"></div>
+<div id="player"><div id="buddy"><img src="star.svg" alt=""><svg class="glint"><use href="#spark"/></svg><svg class="glint"><use href="#spark"/></svg><svg class="glint"><use href="#spark"/></svg></div></div>
+</div>
+</div>
+</section>
+<header>
+<button class="toLobby" aria-label="게임 선택으로">홈</button>
+<h1><span>별아,</span> <span>폴짝!</span></h1>
+<span class="pianoSchool schoolTag"></span><div class="score" aria-label="하늘까지 진행 상황">
+<button id="levelButton" aria-label="단계 바꾸기"><span>유아</span><svg viewBox="0 0 16 12"><path d="M3 3l5 5 5-5"/></svg></button><div id="steps"></div><span id="count">0</span><span class="of">/ 20</span>
+</div>
+<nav>
+<button id="ranking"><svg><use href="#trophy"/></svg>랭킹</button>
+<button id="sound" aria-label="소리 끄기"><svg><use href="#soundIcon"/></svg></button>
+<button id="restart" aria-label="처음부터"><svg><use href="#resetIcon"/></svg></button>
+<button id="help" aria-label="게임 방법"><svg><use href="#helpIcon"/></svg></button>
+</nav></header>
+<button id="running" aria-label="내 이름과 랭킹"><img src="star.svg" alt=""><span id="who"></span><span id="pace">0.0초</span></button>
+<section id="menu" class="panel" aria-labelledby="menuTitle">
+<h2 id="menuTitle"><img src="star.svg" alt="">누가 도전할까?</h2>
+<div id="playerRow"><input id="nickname" type="text" maxlength="12" placeholder="나만의 별명" aria-label="나만의 별명" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><button id="pickName">이름 찾기</button></div>
+<div id="playerTip" aria-live="polite">같은 별명으로 완주하면 점수가 쌓여요.</div>
+<div id="choices" aria-label="난이도">
+<button class="level" aria-pressed="true">
+<svg viewBox="0 0 64 64" aria-hidden="true">
+<path d="M32 47Q36 23 22 21" fill="none" stroke="#338563" stroke-width="5" stroke-linecap="round"/>
+<path d="M31 32C10 35 6 21 7 11Q35 9 31 32" fill="#96d94e" stroke="#489650" stroke-width="2.8"/>
+<path d="M33 37Q32 15 58 17Q58 41 33 37" fill="#5ac582" stroke="#308d5f" stroke-width="2.8"/>
+<path d="M13 54Q12 39 32 38Q52 37 52 54Z" fill="#ffcf79" stroke="#bb773e" stroke-width="2.8" stroke-linejoin="round"/>
+<path d="M26 45v2m12-2v2" stroke="#6a4435" stroke-width="3.5" stroke-linecap="round"/>
+</svg></button>
+<button class="level" aria-pressed="false">
+<svg viewBox="0 0 64 64" aria-hidden="true">
+<path d="M22 16C23 2 42 2 42 16C56 10 64 30 50 36C64 50 43 63 33 51C22 65 2 51 14 36C0 31 6 11 22 16Z" fill="#ff96ad" stroke="#db577f" stroke-width="2.8"/>
+<circle cx="32" cy="32" r="13.5" fill="#ffeb77" stroke="#db8049" stroke-width="2.5"/>
+<path d="M26 30v2m12-2v2m-9 3q3 4 6 0" stroke="#67433a" stroke-width="2.7" stroke-linecap="round" fill="none"/>
+</svg></button>
+<button class="level" aria-pressed="false">
+<svg viewBox="0 0 64 64" aria-hidden="true" stroke-width="6" fill="none">
+<path d="M7 43A25 25 0 0 1 57 43" stroke="#fb7f82"/>
+<path d="M13 43A19 19 0 0 1 51 43" stroke="#ffcc4b"/>
+<path d="M19 43A13 13 0 0 1 45 43" stroke="#63d5af"/>
+<path d="M8 51Q-3 47 5 40Q9 31 17 38Q30 40 23 51ZM42 51Q34 45 42 40Q47 29 56 39Q68 44 58 51Z" fill="#fff" stroke="#629fdf" stroke-width="2.5"/>
+</svg></button>
+<button class="level" aria-pressed="false">
+<svg viewBox="0 0 64 64" aria-hidden="true">
+<path d="M29 7C-4 10 0 59 33 57Q53 57 58 37Q23 44 29 7Z" fill="#ffe371" stroke="#e49c32" stroke-width="2.7" stroke-linejoin="round"/>
+<path d="M43 6Q45 16 54 18Q45 20 43 29Q40 20 32 18Q41 16 43 6M56 23L61 28L56 33L51 28Z" fill="#9c76e9"/>
+<path d="M14 33q3 4 6 0m5 6q3 4 6 0" fill="none" stroke="#90593c" stroke-width="2.6" stroke-linecap="round"/>
+</svg></button>
+</div>
+<button id="start">시작하기</button>
+</section>
+<section id="game" class="panel" aria-label="피아노 연습">
+<div class="top"><div class="prompt"><svg><use href="#noteIcon"/></svg><span id="feedback" role="status">이 음을 쳐 봐!</span></div>
+<div id="timer" role="timer"><span class="timeBar"><span id="remainingBar"></span></span><span id="seconds"></span></div></div>
+<div class="music">
+<svg id="staff" viewBox="0 0 265 146" aria-label="높은음자리표" role="img">
+<path stroke="#465470" stroke-width="1.85" d="M2 32H263M2 50H263M2 68H263M2 86H263M2 104H263"/>
+<g id="octave" fill="#23304e"><text x="156" text-anchor="middle" y="0" font-size="23" font-family="Georgia,serif" font-weight="bold" font-style="italic">8va</text></g>
+<image id="bass" href="bass.svg" width="64" height="76.3" x="10" y="27.4"/>
+<image id="treble" href="clef.svg" width="52" height="126.72" x="12" y="7"/>
+<g id="q"><path id="ledger" d="M-23 0H23" stroke="#465470" stroke-width="2.3"/><path id="stem" d="M11.1 0V-62" stroke="#243250" stroke-width="3.2"/><ellipse rx="13.6" ry="8.6" transform="rotate(-21)" fill="#243250"/></g>
+</svg>
+<div class="performance"><div>점수<strong id="points">0</strong></div><div>콤보<strong id="combo">0</strong></div></div>
+</div>
+<div id="keys" aria-label="화면 피아노"></div>
+<button id="mic" aria-pressed="false"><svg><use href="#micIcon"/></svg><span>마이크 켜기</span><div id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></button>
+</section>
+</main>
+<dialog id="dialog" aria-labelledby="heading">
+<img src="star.svg" width="78" alt="">
+<h2 id="heading"></h2><div id="message"></div><div id="actions"></div>
+</dialog>
+<dialog id="board" aria-labelledby="boardTitle">
+<div class="boardTop"><h2 id="boardTitle"></h2><button id="closeBoard" aria-label="닫기">×</button></div>
+<p id="boardInfo"></p>
+<div id="period"><button>전체 기간</button><button>이번 달</button></div><div id="filters"></div>
+<div id="rankBody"></div>
+<div id="rankFoot"><button id="retryBoard">새로고침</button><button id="rules">점수 계산법</button></div>
+</dialog>
+<script src="lmm-static.js"></script><script src="qr.js"></script><script src="levels.js?v=6"></script><script src="pitch.js"></script><script src="points.js?v=6"></script><script src="rank.js?v=6"></script><script src="game.js?v=6"></script><script src="track.js"></script><script src="symbols.js"></script><script src="questions.js"></script><script src="dash.js?v=6"></script><script src="sales.js?v=6"></script><script src="academy.js?v=6"></script></body></html>

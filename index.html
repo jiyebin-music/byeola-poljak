@@ -1,0 +1,26 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>리틀 뮤직 마스터 · 학원 입장</title><meta name="theme-color" content="#89d9ff"><link rel="icon" href="star.svg"><link rel="stylesheet" href="start.css"></head>
+<body data-lmm="entry">
+<header><div class="brand"><img src="star.svg" alt="">리틀 뮤직 마스터</div><button id="help">이용 안내</button></header>
+<main>
+<section class="hello">
+<div class="sky"><img src="cloud.svg" alt="" class="left"><img src="cloud.svg" alt="" class="right"><img src="star.svg" alt="별이" class="mascot"><b>♪</b><b>♫</b></div>
+<h1>별이랑 <span>음악 한 판!</span></h1>
+<p>피아노를 치고, 정답을 향해 달려요.</p>
+<div class="games"><div><strong><i>♬</i>별아, 폴짝!</strong><small>피아노 연주 · 20문제</small></div><div><strong><i>★</i>별아, 달려!</strong><small>음악 이론 · 20문제</small></div></div>
+</section>
+<section class="box">
+<div class="tabs"><button id="first" aria-pressed="true">참여 코드</button><button id="again" aria-pressed="false">선생님 로그인</button></div>
+<form><h2></h2><p id="guide"></p>
+<label id="c">참여 코드<input id="code" autocomplete="off" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="24" autocapitalize="characters" spellcheck="false"></label>
+<label id="u" hidden>학원 아이디<input id="login" placeholder="영문, 숫자 등 4~32자" autocomplete="username" maxlength="32" autocapitalize="none" spellcheck="false"></label>
+<label id="p" hidden><span>비밀번호</span><input id="pwd" type="password" maxlength="128" autocomplete="current-password"></label>
+<label id="q" hidden>비밀번호 확인<input id="twice" type="password" maxlength="128" autocomplete="new-password" placeholder="한 번 더 입력해 주세요"></label>
+<div id="status" role="alert"></div><button type="submit" id="go"></button>
+</form>
+<button id="owner">운영자 로그인</button></section>
+</main>
+<footer>리틀 뮤직 마스터 &nbsp;·&nbsp; <button id="privacy">기록과 마이크 안내</button> &nbsp;·&nbsp; <a href="audio-credits.txt">피아노 음원</a></footer>
+<dialog><button id="close">닫기</button><h2>학원에서 시작하기</h2><h3>처음 방문한 선생님</h3><p>운영자에게 받은 참여 코드를 7일 안에 한 번 입력해 주세요. 학원 이름을 확인하고, 앞으로 쓰실 아이디와 비밀번호를 정하세요. 다시 올 때는 ‘선생님 로그인’을 눌러 주세요.</p>
+<h3>학생이 쓰는 기기</h3><p>선생님 공간에서 수업용 기기 코드를 하나씩 만들어 주세요. 기기를 연결하면 그 학원의 게임과 랭킹만 볼 수 있어요. 연결을 끊거나 로그아웃하면 새 코드가 필요해요.</p>
+<h3>기록과 마이크</h3><p>학생은 실명 대신 별명을 써 주세요. 완주한 별명, 점수와 시간 등은 학원별로 저장돼요. 전송 대기 기록은 기기에 잠시 남을 수 있어요. 이름 없이 연습할 수도 있어요. 삭제 요청은 선생님을 통해 운영자에게 알려 주세요.</p><p>마이크는 ‘별아, 폴짝!’에서 켤 때만 사용해요. 소리는 기기 안에서 분석하고 녹음 파일을 보내지 않아요. 조용한 곳에서 한 음씩 연주하거나 화면 건반을 눌러 주세요.</p></dialog>
+<script src="lmm-static.js"></script><script src="entry.js"></script></body></html>

@@ -1,0 +1,4 @@
+Piano samples: Salamander Grand Piano V3, by Alexander Holm.
+https://archive.org/details/SalamanderGrandPianoV3
+Licensed under CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+Adapted from @audio-samples/piano-mp3-velocity8. Excerpts converted to mono, shortened, faded, and transposed during playback.

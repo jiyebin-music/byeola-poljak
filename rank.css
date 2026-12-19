@@ -1,0 +1,123 @@
+#menu{padding:.85em 1em 1.1em;font-size:min(calc(var(--w)*.051),2.76vh)}
+#menuTitle{margin:0 0 .46em;font-size:1.19em}
+#menuTitle img{width:1.28em;height:auto;transform:rotate(-11deg)}
+#playerRow{display:flex;gap:.35em}
+#nickname{border:2px solid #cfdaec;border-radius:.72em;padding:.52em .7em;color:#243b66;background:#fff;flex:1;min-width:0;font:inherit;font-size:max(16px,.88em);user-select:text;-webkit-user-select:text;outline:none}
+#nickname:focus{border-color:#8462eb;box-shadow:0 0 0 3px #836def22}
+#nickname::placeholder{color:#8494b2}
+#pickName,#rankFoot button{color:#6247be;background:#eee9ff;font-size:max(14px,.78em);border-radius:.8em;padding:.5em .8em}
+#playerTip{font-size:max(.64em,13px);text-align:left;color:#536b8c;margin:.47em .12em .69em;line-height:1.22;word-break:keep-all}
+#menu .level{height:3.22em}
+#menu #start{margin-top:.67em;height:2.17em}
+#ranking svg{width:1.2em;height:1.2em}
+#ranking{width:auto;border-radius:3em;padding:0 .7em;gap:.27em;font-size:clamp(21px,1.8vw,28px);height:2.17em}
+main:not(.choosing) #ranking,.choosing #running{display:none}
+#running{position:absolute;left:var(--side);top:calc(var(--top) + min(9vh,6.2vw) + 10px);font-size:clamp(17px,1.6vw,24px);background:#fffffff5;border-radius:2em;padding:.33em .83em .33em .43em;box-shadow:0 3px 0 #347bc34d;gap:.38em}
+#running img{width:1.36em}
+#who{white-space:nowrap;max-width:7.2em;text-overflow:ellipsis;overflow:hidden}
+#points{color:#7852dc}
+#board{width:min(440px,94vw);padding:21px 22px 18px;overflow:auto}
+#board[open]{display:flex;flex-direction:column;max-height:85dvh}
+.boardTop,#rankFoot,.rankRow,#filters:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:6px}
+#boardTitle{font-size:29px;margin:0;color:#344c7e}
+#closeBoard{font:600 27px/1 sans-serif;background:#eaf1fb;color:#45618b;border-radius:50%;width:36px;height:36px}
+#boardInfo{color:#586d8e;text-align:left;font-size:16px;margin:.45em 0 1em}
+#filters{margin-bottom:.6em}
+#filters button{flex:1;font-size:16px;min-height:36px;color:#53678f;background:#eff2fa;border-radius:12px}
+#filters button[aria-pressed=true]{background:#7c5be3;color:#fff}
+#rankBody{overflow-y:auto;overscroll-behavior:contain;min-height:75px}
+.rankRow{width:100%;border-bottom:1px solid #dee7ef;padding:.62em .38em;text-align:left;gap:.7em}
+.rankRow.mine{background:#fff2c4;border-radius:13px}
+.pos{min-width:2.35em;text-align:center;color:#4d668c}
+.pos1,.pos2,.pos3{border-radius:20px;padding:5px 3px;background:#ffdf72;color:#8f5113}
+.pos2{background:#d7e6f9;color:#3a5a88}.pos3{background:#ffddbf;color:#9d512d}
+.person{flex:1;overflow-wrap:anywhere}
+.person small{display:block;font-size:14px;color:#617697;margin-top:2px}
+.total{color:#7550cc;white-space:nowrap}
+.noRecords,.syncAlert{padding:1.4em .5em;word-break:keep-all;color:#5c6a90}
+.syncAlert{font-size:15px;color:#984c29;padding:.5em}
+#rankFoot{margin-top:16px}
+#rankFoot button{font-size:16px}
+#game.finished{justify-content:center}
+#win{padding:.2em 0;max-height:100%;overflow:auto}
+#win img{width:17%}
+#win h2{font-size:1.28em;margin:.24em 0}
+#wonPoints{display:block;color:#ce701b;font-weight:400;font-size:1.82em}
+#wonStats,#saved{font-size:max(14px,.74em);line-height:1.42}
+#saved{margin:.2em auto .7em;color:#6650b2;overflow-wrap:anywhere;text-decoration:underline;display:block}
+#saved:disabled{text-decoration:none;cursor:default;color:#526a91}
+.winActions{display:flex;gap:.5em;padding:0 2px}
+#winRank,#again{margin:0;flex:1;font-size:.87em;border-radius:.84em;height:2.32em}
+#winRank{background:#ffe595;color:#8f5616;box-shadow:0 5px #ecc067}
+#scale{margin-top:.8em}
+@media(max-width:720px) and (max-aspect-ratio:1/1),(max-aspect-ratio:4/5){
+ .choosing{--panelH:clamp(322px,51dvh,584px)}
+ #menu{font-size:min(5vw,2.45dvh,28px);padding:.77em .8em 1.05em}
+ #menu .level{height:100%}
+ #menuTitle{margin-bottom:.4em}
+ #nickname{padding:.45em .64em}
+ #playerTip{margin:.42em .1em .52em}
+ #ranking{font-size:clamp(16px,4vw,24px)}
+ #running{left:4vw;top:calc(var(--top) + clamp(48px,10.5vw,68px));font-size:clamp(14px,3.5vw,20px)}
+ #who{max-width:5.6em}
+ #win img{width:5.4dvh}
+ #win h2{font-size:1.2em}
+ #board{padding:17px 13px}
+}
+@media(max-width:360px){
+ #running{font-size:13px}
+ #menu{font-size:15px}
+ #menuTitle{font-size:18px}
+ #playerTip{font-size:12px}
+ #win img{display:none}
+ .rankRow{font-size:16px;gap:.42em}
+}
+@media (max-height:590px) and (min-aspect-ratio:1/1){
+ #menu{padding:.6em .8em .88em;font-size:min(3.55vh,2.08vw)}
+ #menuTitle{display:none}
+ #menu .level{height:3em}
+ #menu #start{margin-top:.57em;height:1.98em}
+ #nickname{padding:.32em .55em}
+ #playerTip{margin:.37em .08em}
+ #ranking{font-size:4.3vh}
+ #running{top:15vh;font-size:3.8vh}
+ #win img{display:none}
+ #win{font-size:4.2vh}
+ #game.finished{max-height:78vh;overflow:auto}
+}
+
+/* Timing and the two readouts in the score panel */
+#pace,#seconds,.performance strong,#wonPoints{font-variant-numeric:tabular-nums}
+#pace{color:#5852bc}
+#game .top{min-height:1.72em;justify-content:space-between;gap:.3em}
+#game .prompt{font-size:1em;gap:.25em}
+#timer{display:flex;align-items:center;justify-content:flex-end;gap:.38em;width:48%;min-width:0;--accent:#138675;--timer:#18bf9a}
+#seconds{flex:none;min-width:3.1em;text-align:right;color:var(--accent);font-size:1.02em}
+.timeBar{display:block;flex:1;border-radius:2em;overflow:hidden;background:#e3eaf0;height:.5em}
+#remainingBar{display:block;border-radius:inherit;height:100%;transform-origin:left center;background:var(--timer)}
+#timer.urgent{--accent:#c93b43;--timer:#f04d59}
+#game .music{gap:5%}
+#game #staff{width:65%}
+.performance{display:grid;gap:.48em;width:29%;color:#533bc0;text-align:center}
+.performance div{background:#eee8ff;border-radius:.82em;padding:.37em 0;font-size:max(14px,.69em);line-height:1.13}
+.performance div+div{background:#ffedc8;color:#995515}
+.performance strong{font-weight:400;display:block;font-size:1.65em;margin-top:.07em;line-height:1.08}
+#points{color:inherit}
+#wonPoints{font-size:1.35em}
+#win.late h2{color:#ba4b52}
+#win.late #wonPoints{color:#7356cf}
+#period{display:flex;gap:.5em;margin:0 0 10px}
+#period button{border-radius:.75em;padding:.45em;font-size:16px;flex:1;background:#f0f3f9}
+#period button[aria-pressed=true]{color:#244379;background:#ffdf75}
+#boardTitle{font-size:clamp(22px,5vw,27px)}
+#boardInfo{font-size:15px;line-height:1.35;word-break:keep-all}
+#menu #start{font-size:1em}
+@media(max-height:690px),(max-width:360px){
+ .performance{gap:4px}.performance div{font-size:14px;padding:3px 1px}.performance strong{font-size:1.32em}
+ #game .prompt,#seconds{font-size:max(15px,.88em)}
+ #menu #start{font-size:max(15px,.94em)}
+}
+@media(max-height:475px) and (orientation:landscape){
+ .performance div{font-size:13px}.performance strong{font-size:1.18em}
+ #game .top{font-size:.88em}
+}
